@@ -6,5 +6,6 @@ export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
   await clearSession();
-  return NextResponse.redirect(new URL("/admin/editor", request.url), 303);
+  const origin = process.env.NEXT_PUBLIC_SITE_URL || request.nextUrl.origin;
+  return NextResponse.redirect(new URL("/admin/editor", origin), 303);
 }
