@@ -11,22 +11,24 @@ import { PianoMusicControl } from "@/components/piano-music-control";
 import { CmsPublicContent } from "@/components/cms-public-content";
 import { IntroVeil, ScrollProgress } from "@/components/page-chrome";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://clouds-in-heaven-web-production.up.railway.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: brand.name, template: "%s — " + brand.name },
+  title: { default: "CLOUDS IN HEAVEN — Fragrance Studies", template: "%s — CLOUDS IN HEAVEN" },
   description: "CLOUDS IN HEAVEN is an independent fragrance project in development in 2027, exploring nature, materials and the quiet language of memory.",
   applicationName: brand.name,
   openGraph: {
     type: "website",
     siteName: brand.name,
-    title: brand.name + " — Fragrance Study",
-    description: "Discover three fragrance studies currently in development.",
+    title: brand.name + " — Fragrance Studies",
+    description: "Discover original fragrance studies by CLOUDS IN HEAVEN, currently in development.",
     images: [{ url: "/images/lumea-stone-still-life.webp", width: 1672, height: 941, alt: "A glass perfume bottle with a jade-green cap on pale stone, beside white blossoms" }],
   },
-  twitter: { card: "summary_large_image", title: brand.name + " — Fragrance Study", images: ["/images/lumea-stone-still-life.webp"] },
-  robots: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true" ? { index: true, follow: true } : { index: false, follow: false },
+  twitter: { card: "summary_large_image", title: brand.name + " — Fragrance Studies", images: ["/images/lumea-stone-still-life.webp"] },
+  robots: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true"
+    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } }
+    : { index: false, follow: false },
 };
 
 export const viewport: Viewport = { themeColor: "#ece8dc", width: "device-width", initialScale: 1, viewportFit: "cover" };
