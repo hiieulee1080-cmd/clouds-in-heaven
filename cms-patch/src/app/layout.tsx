@@ -15,6 +15,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://clouds-in-heaven-we
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  verification: { google: "tkjYYGrUT84S2M_dyLAtIZeB9jPt7qbDBbzZB-F4vdE" },
   title: { default: "CLOUDS IN HEAVEN — Fragrance Studies", template: "%s — CLOUDS IN HEAVEN" },
   description: "CLOUDS IN HEAVEN is an independent fragrance project in development in 2027, exploring nature, materials and the quiet language of memory.",
   applicationName: brand.name,
