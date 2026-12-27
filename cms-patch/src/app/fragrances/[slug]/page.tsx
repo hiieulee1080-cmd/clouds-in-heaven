@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useScene } from "@/components/motion/use-scene";
 import { useRef } from "react";
-import { notFound } from "next/navigation";
 
 const products = {
   chiaroscuro: {
@@ -36,7 +35,7 @@ export default function FragranceDetailPage(){
  useScene(ref,({gsap,scope})=>{
    gsap.fromTo(scope.querySelectorAll(".chiaro-reveal"),{y:28,opacity:0},{y:0,opacity:1,duration:.85,stagger:.12,ease:"power2.out",scrollTrigger:{trigger:scope,start:"top 72%"}});
  });
- if(!product) notFound();
+ if(!product) return <main className="cih-description"><h1>FRAGRANCE NOT FOUND</h1><Link href="/fragrances">← BỘ SƯU TẬP</Link></main>;
  const isMain=slug==="chiaroscuro";
  return <main ref={ref} className="cih-product">
   <section className="cih-product-hero">
@@ -48,10 +47,8 @@ export default function FragranceDetailPage(){
     <a className="cih-button" href="#customer-evaluation">ĐÁNH GIÁ MÙI HƯƠNG <span>↗</span></a>
    </div>
    <div className="cih-film-frame">
-    <video className="cih-film" controls playsInline preload="metadata" poster="/chiaro/02-couture-presence.webp">
-      <source src="/chiaro/CHIAROSCURO-visual-film-1080p.mp4" type="video/mp4"/>
-    </video>
-    <span className="cih-film-label">CHIAROSCURO · VISUAL FILM</span>
+    <video className="cih-film" playsInline preload="none" poster="/chiaro/02-couture-presence.webp" aria-label="CHIAROSCURO visual film; upload the final film through the CMS editor" />
+    <span className="cih-film-label">CHIAROSCURO · VISUAL FILM · MEDIA SLOT READY</span>
    </div>
   </section>
   <section className="cih-description">
